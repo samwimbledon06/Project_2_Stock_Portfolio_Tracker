@@ -80,7 +80,7 @@ def sell(holdings): # This function is used to sell a stock and remove it from t
 
     quantity_remaining = holdings[ticker].quantity - quantity # Calculates the quantity remaining from the holding, after the quantity, the user has inputted, has sold. Storing the answer 
 
-    if math.isclose(quantity_remaining, 0, abs_tol=1e-9): # This checks that the quantity remaining for the stock sold is virtually zero (with a tolerance for closeness to zero being 1e-9). If the quanitty remaining for the stock sold is virtually zero, so close to zero (due to floating point precision) then the holding from the dictionary is removed because all the stock was sold
+    if math.isclose(quantity_remaining, 0, abs_tol=1e-9): # This checks that the quantity remaining for the stock sold is virtually zero (with a tolerance for closeness to zero being 1e-9). If the quantity remaining for the stock sold is virtually zero, so close to zero (due to floating point precision) then the holding from the dictionary is removed because all the stock was sold
         holdings.pop(ticker) # This removes the ticker holding object keyed by the ticker from the holdings dictionary and returns the holding object remvoed back to the user
         print(f"Selling all stock from the {ticker} holding and removing the {ticker} holding from your portfolio") # This prints an error message saying that all the stock from the holding has been sold and so the holding has been removed
 
@@ -88,8 +88,28 @@ def sell(holdings): # This function is used to sell a stock and remove it from t
         holdings[ticker].quantity = quantity_remaining
         print(f"Selling {quantity} shares of stock from the {ticker} holding. This means the {ticker} holding now has {quantity_remaining} shares.")
     
-    print(holdings) # This prints the updated holdings dictionary in the portfolio.
+def update_current_price(holdings): # This function is used to update the current price of a stock. It takes in the holdings dictionary as an argument and asks the user for the valid ticker symbol and price to update the price of a holding in the users portfolio
+    ticker_to_update_price_on = ask_for_user_input("What is the ticker symbol that you want to update the price on? Reply with quit or cancel to cancel updating the price of the stock.  ", validate_ticker_input, "Invalid ticker symbol, please try again") # This calls the ask_for_valid_input function and passes in the prompt for the user to enter the ticker symbol of the stock they want to update the current price on. The user input is then validated for a valid ticker symbol using the validate_ticker_input function. If the input is not valid, then the user is asked again to enter a valid ticker symbol. The validated input is then stored in a variable called ticker_to_update_price_on.
 
+    if ticker_to_update_price_on is None: # This checks if the ticker to update price onm is None, which means the user chose to quit the program. If the user chose to quit, the function will return Nothing
+        print("Cancelling updating the price of the stock") # Displays amessage to inform the user that the updating price fucntion has been cancelled
+        return # This returns from the function without updating the price of the holding or making any changes to the holdings dictionary
+
+    elif ticker_to_update_price_on not in holdings: # This checks to see if the user input for the ticker symbol is not already stored in the holdings dictionary, in which case the user input is invalid and the program is unable to update the current price of a ticker symbol that does not exist in the holdings dictionary. As a result, nothing is returned and an error message is displayed
+        print(f"You do not own {ticker_to_update_price_on}. You cannot update the price of a stock you do not own.") # This prints a message to inform the user that they do not own this stock and cannot update the price of a stock they do not own.
+        return # This returns from the function without updating the price of the holding or making any changes to the holdings dictionary
+    
+    price_before_updating = holdings[ticker_to_update_price_on].current_price # Storing the current price of a holding before it is updated as the variable . This will help show the user ultimately the sort of price change they have made to the holding so they can visually validate that the update price function has worked
+
+    new_price_for_ticker = ask_for_user_input(f"What is the new price per share of {ticker_to_update_price_on}? Reply with quit or cancel to cancel updating the price of the stock.  ", convert_valid_input_to_float, "Invalid price. Please try again") # This calls the convert_valid_input_to_float function and passes in the prompt for the user to enter the updated price of the stock. The user input is then validated for a valid price using the convert_valid_input_to_float function. If the input is not valid, then the user is asked again to enter a valid ticker symbol. The validated price is then stored in a variable called new_price_for_ticker.
+
+    if new_price_for_ticker is None: # This checks if the price is None, which means the user chose to quit the program. If the user chose to quit, the function will return Nothing
+        print("Cancelling updating the price of the stock") # Displays amessage to inform the user that the updating price fucntion has been cancelled
+        return # This returns from the function without updating the price of the holding or making any changes to the holdings dictionary
+
+    holdings[ticker_to_update_price_on].current_price = new_price_for_ticker # This changes the current price of the ticker in the holdings dictionary to the user inputted updated current price
+    print(f"Updating price operation complete. Price before: {price_before_updating:.2f}. Price after: {new_price_for_ticker:.2f}")
+    
 if __name__ == "__main__": # Only run the following code if this file is specified as the main program. This is done to prevent the code from being run when the file is imported as a module in another program.
     # print(ask_for_user_input("Please enter a ticker symbol: ", validate_ticker_input, "Invalid ticker symbol. Please try again.")) # This calls the ask_for_user_input function and passes in a prompt for the user to enter a ticker symbol. The function will keep asking for input until the user provides a valid input or chooses to quit.
 
@@ -98,4 +118,5 @@ if __name__ == "__main__": # Only run the following code if this file is specifi
     holdings = {} # This initializes an empty dictionary to store the holdings in the portfolio.
     buy(holdings) # This calls the buy function and passes in the holdings dictionary. The function will ask the user for input to buy a stock and add it to the portfolio. The updated holdings dictionary will be returned and stored in the variable called holdings.
     # print(holdings["AAPL"].quantity, holdings["AAPL"].purchase_price, holdings["AAPL"].date_bought) # This prints the updated holdings dictionary in the portfolio.
-    sell(holdings) # This calls the sell function and passes in the holdings dictionary. The function will ask the user for input to sell a stock and remove it from the portfolio. The updated holdings dictionary will be returned and stored in the variable called holdings.
+    update_current_price(holdings) # This calls the update_current_price function and passes in the holdings dictionary. The function will ask the user for input to update the price of a stock and modify it in the portfolio. The updated holdings dictionary will be returned and stored in the variable called holdings.
+    print(holdings["AAPL"].gain_loss()) # This prints the gain_loss method of the Holding class and passes in the holdings dictionary. The function will calculate the gain or loss of a stock and return it. The updated holdings dictionary will be returned and stored in the variable called holdings.
