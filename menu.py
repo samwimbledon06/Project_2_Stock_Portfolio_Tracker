@@ -109,14 +109,36 @@ def update_current_price(holdings): # This function is used to update the curren
 
     holdings[ticker_to_update_price_on].current_price = new_price_for_ticker # This changes the current price of the ticker in the holdings dictionary to the user inputted updated current price
     print(f"Updating price operation complete. Price before: {price_before_updating:.2f}. Price after: {new_price_for_ticker:.2f}")
+
+def display_ticker(holdings): # This function is used to display the information of a stock in the portfolio. It takes in the holdings dictionary as an argument and asks the user for the valid ticker symbol to display the information of a holding in the users portfolio
+    if holdings is None or len(holdings) == 0: # This checks if the holdings dictionary is empty or None, which means the user does not own any stocks in their portfolio. If the holdings dictionary is empty or None, then the function will print a message to inform the user that they do not own any stocks in their portfolio and will return nothing.
+        print("You do not own any stocks in your portfolio. Please add a stock to your portfolio before displaying the information of a stock.") # This prints a message to inform the user that they do not own any stocks in their portfolio and cannot display the information of a stock.
+        return
     
+    ticker_to_display = ask_for_user_input("What is the ticker symbol that you want to display the information of? Reply with quit or cancel to cancel displaying the information of the stock.  ", validate_ticker_input, "Invalid ticker symbol, please try again") # This calls the ask_for_valid_input function and passes in the prompt for the user to enter the ticker symbol of the stock they want to display the information of. The user input is then validated for a valid ticker symbol using the validate_ticker_input function. If the input is not valid, then the user is asked again to enter a valid ticker symbol. The validated input is then stored in a variable called ticker_to_display.
+    if ticker_to_display is None: # This checks if the ticker to display is None, which means the user chose to quit the program. If the user chose to quit, the function will return Nothing
+        print("Cancelling displaying the information of the stock") # Displays amessage to inform the user that the displaying information fucntion has been cancelled
+        return # This returns from the function without displaying the information of the holding or making any changes to the holdings dictionary
+
+    if not ticker_to_display in holdings: # This checks to see if the user input for the ticker symbol is not already stored in the holdings dictionary, in which case the user input is invalid and the program is unable to display the information of a ticker symbol that does not exist in the holdings dictionary. As a result, nothing is returned and an error message is displayed
+        print(f"You do not own {ticker_to_display}. You cannot display the information of a stock you do not own.") # This prints a message to inform the user that they do not own this stock and cannot display the information of a stock they do not own.
+        return # This returns from the function without displaying the information of the holding or making any changes to the holdings dictionary
+
+    ticker_holding = holdings[ticker_to_display] # This retrieves the holding object from the holdings dictionary using the ticker symbol as the key and stores it in a variable called ticker_holding.
+    print(f"Ticker: {ticker_holding.ticker} \n Profit/Loss: {ticker_holding.gain_loss():.2f} \n Market Value: {ticker_holding.market_value():.2f} \n Cost Basis: {ticker_holding.cost_basis():.2f} \n Date Bought: {ticker_holding.date_bought} \n Purchase Price: {ticker_holding.purchase_price:.2f} \n Current Price: {ticker_holding.current_price:.2f} \n Quantity: {ticker_holding.quantity}") # This prints the information of the holding object, including the ticker symbol, profit/loss, market value, cost basis, date bought, purchase price, current price, and quantity.
+
+
+
 if __name__ == "__main__": # Only run the following code if this file is specified as the main program. This is done to prevent the code from being run when the file is imported as a module in another program.
     # print(ask_for_user_input("Please enter a ticker symbol: ", validate_ticker_input, "Invalid ticker symbol. Please try again.")) # This calls the ask_for_user_input function and passes in a prompt for the user to enter a ticker symbol. The function will keep asking for input until the user provides a valid input or chooses to quit.
 
     # print(ask_for_user_input("What is the name of the ticker symbol: ", validate_ticker_input, "Invalid ticker symbol. Please try again.")) # This calls the ask_for_user_input function and passes in a prompt for the user to enter a purchase price. The function will keep asking for input until the user provides a valid input or chooses to quit.
 
     holdings = {} # This initializes an empty dictionary to store the holdings in the portfolio.
+    display_ticker({}) # This calls the display_ticker function and passes in the holdings dictionary. The function will ask the user for input to display the information of a stock in the portfolio. The updated holdings dictionary will be returned and stored in the variable called holdings.
     buy(holdings) # This calls the buy function and passes in the holdings dictionary. The function will ask the user for input to buy a stock and add it to the portfolio. The updated holdings dictionary will be returned and stored in the variable called holdings.
-    # print(holdings["AAPL"].quantity, holdings["AAPL"].purchase_price, holdings["AAPL"].date_bought) # This prints the updated holdings dictionary in the portfolio.
     update_current_price(holdings) # This calls the update_current_price function and passes in the holdings dictionary. The function will ask the user for input to update the price of a stock and modify it in the portfolio. The updated holdings dictionary will be returned and stored in the variable called holdings.
-    print(holdings["AAPL"].gain_loss()) # This prints the gain_loss method of the Holding class and passes in the holdings dictionary. The function will calculate the gain or loss of a stock and return it. The updated holdings dictionary will be returned and stored in the variable called holdings.
+    display_ticker(holdings) # This calls the display_ticker function and passes in the holdings dictionary. The function will ask the user for input to display the information of a stock in the portfolio. The updated holdings dictionary will be returned and stored in the variable called holdings.
+    # # print(holdings["AAPL"].quantity, holdings["AAPL"].purchase_price, holdings["AAPL"].date_bought) # This prints the updated holdings dictionary in the portfolio.
+    # update_current_price(holdings) # This calls the update_current_price function and passes in the holdings dictionary. The function will ask the user for input to update the price of a stock and modify it in the portfolio. The updated holdings dictionary will be returned and stored in the variable called holdings.
+    # print(holdings["AAPL"].gain_loss()) # This prints the gain_loss method of the Holding class and passes in the holdings dictionary. The function will calculate the gain or loss of a stock and return it. The updated holdings dictionary will be returned and stored in the variable called holdings.
