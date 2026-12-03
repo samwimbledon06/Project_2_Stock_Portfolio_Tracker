@@ -143,20 +143,53 @@ def display_portfolio_totals(holdings): # This function is used to display the t
     total_gain_loss = total_market_value - total_cost_basis # This calculates the total gain/loss of all the holdings in the portfolio by subtracting the total cost basis from the total market value.
     print(f"Total Gain/Loss: {total_gain_loss:.2f}\nTotal Market Value: {total_market_value:.2f}\nTotal Cost Basis: {total_cost_basis:.2f}") # This prints the total gain/loss, total market value, and total cost basis of all the holdings in the portfolio.
 
-    
-
 
 if __name__ == "__main__": # Only run the following code if this file is specified as the main program. This is done to prevent the code from being run when the file is imported as a module in another program.
-    # print(ask_for_user_input("Please enter a ticker symbol: ", validate_ticker_input, "Invalid ticker symbol. Please try again.")) # This calls the ask_for_user_input function and passes in a prompt for the user to enter a ticker symbol. The function will keep asking for input until the user provides a valid input or chooses to quit.
-
-    # print(ask_for_user_input("What is the name of the ticker symbol: ", validate_ticker_input, "Invalid ticker symbol. Please try again.")) # This calls the ask_for_user_input function and passes in a prompt for the user to enter a purchase price. The function will keep asking for input until the user provides a valid input or chooses to quit.
+    commands = {
+    "BUY": buy,
+    "BUY STOCK": buy,
+    "BUY STOCKS": buy,
+    "SELL": sell,
+    "SELL STOCK": sell,
+    "SELL STOCKS": sell,
+    "UPDATE PRICE": update_current_price,
+    "UPDATE CURRENT PRICE": update_current_price,
+    "CHANGE PRICE": update_current_price,
+    "CHANGE CURRENT PRICE OF STOCK": update_current_price,
+    "CHANGE CURRENT PRICE OF STOCKS": update_current_price,
+    "DISPLAY TICKER": display_ticker,
+    "DISPLAY STOCK": display_ticker,
+    "SHOW TICKER": display_ticker,
+    "SHOW STOCK": display_ticker,
+    "SHOW STOCKS": display_ticker,
+    "DISPLAY TOTALS": display_portfolio_totals,
+    "DISPLAY TOTAL": display_portfolio_totals,
+    "SHOW TOTALS": display_portfolio_totals,
+    "SHOW TOTAL": display_portfolio_totals,
+    "DISPLAY PORTFOLIO TOTALS": display_portfolio_totals,
+    "DISPLAY PORTFOLIO TOTAL": display_portfolio_totals,
+    "DISPLAY PORTFOLIO STATISTICS": display_portfolio_totals,
+    "DISPLAY PORTFOLIO SUMMARY": display_portfolio_totals,
+    "SHOW PORTFOLIO TOTALS": display_portfolio_totals,
+    "SHOW PORTFOLIO TOTAL": display_portfolio_totals,
+    "SHOW PORTFOLIO STATISTICS": display_portfolio_totals,
+    "SHOW PORTFOLIO SUMMARY": display_portfolio_totals,
+}    
 
     holdings = {} # This initializes an empty dictionary to store the holdings in the portfolio.
-    buy(holdings) # This calls the buy function and passes in the holdings dictionary. The function will ask the user for input to buy a stock and add it to the portfolio. The updated holdings dictionary will be returned and stored in the variable called holdings.
-    buy(holdings) # This calls the buy function and passes in the holdings dictionary. The function will ask the user for input to buy a stock and add it to the portfolio. The updated holdings dictionary will be returned and stored in the variable called holdings.
-    display_portfolio_totals(holdings) # This calls the display_portfolio_totals function and passes in the holdings dictionary. The function will calculate and display the totals for the portfolio. The updated holdings dictionary will be returned and stored in the variable called holdings.
-    # display_ticker(holdings) # This calls the display_ticker function and passes in the holdings dictionary. The function will ask the user for input to display the information of a stock in the portfolio. The updated holdings dictionary will be returned and stored in the variable called holdings.
-    # # print(holdings["AAPL"].quantity, holdings["AAPL"].purchase_price, holdings["AAPL"].date_bought) # This prints the updated holdings dictionary in the portfolio.
-    update_current_price(holdings) # This calls the update_current_price function and passes in the holdings dictionary. The function will ask the user for input to update the price of a stock and modify it in the portfolio. The updated holdings dictionary will be returned and stored in the variable called holdings.
-    display_portfolio_totals(holdings) # This calls the display_portfolio_totals function and passes in the holdings dictionary. The function will calculate and display the totals for the portfolio. The updated holdings dictionary will be returned and stored in the variable called holdings.
-    # print(holdings["AAPL"].gain_loss()) # This prints the gain_loss method of the Holding class and passes in the holdings dictionary. The function will calculate the gain or loss of a stock and return it. The updated holdings dictionary will be returned and stored in the variable called holdings.
+
+    valid_commands = "sell, buy, update price, display ticker, display totals" # This is a string that contains the valid commands that the user can enter. This is used to inform the user of the valid commands they can enter.
+    
+    while True: # This is an infinite loop that will keep asking the user for input until they provide a valid input or choose to quit.
+        user_input = input("What would you like to do?" + f" (Valid commands: {valid_commands}). Reply with quit or cancel to exit: ") # This asks the user for input using the specified prompt and stores the input in a variable called user_input.
+        user_input_upper = user_input.strip().upper() # This converts the user input to uppercase and removes any leading or trailing whitespace. This is done to make the user input case-insensitive and to remove any extra spaces that may have been entered by the user.
+        if user_input_upper == "QUIT" or user_input_upper == "CANCEL": # This checks if the user input is "quit" or "cancel". If the user input is "quit" or "cancel", the program will exit the loop and end the program.
+            print("Exiting the program. Goodbye!") # This prints a message to inform the user that the program is exiting.
+            break # This breaks out of the loop and ends the program.
+
+        elif user_input_upper in commands: # This checks if the user input is in the commands dictionary, which means the user input is a valid command. If the user input is a valid command, the program will call the corresponding function and pass in the holdings dictionary as an argument.
+            commands[user_input_upper](holdings) # This calls the function that corresponds to the user input command and passes in the holdings dictionary as an argument. The function will then execute and update the holdings dictionary as necessary.
+
+        else: # This is the else statement that will execute if the user input is not a valid command. If the user input is not a valid command, the program will print a message to inform the user that the input is invalid and will prompt the user to enter a valid command.
+            print("Invalid command. Please try again.") # This prints a message to inform the user that the input is invalid and prompts the user to enter a valid command.
+            continue # This continues the loop and prompts the user to enter a valid command.
