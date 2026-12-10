@@ -146,46 +146,45 @@ def display_portfolio_totals(holdings): # This function is used to display the t
     total_gain_loss = total_market_value - total_cost_basis # This calculates the total gain/loss of all the holdings in the portfolio by subtracting the total cost basis from the total market value.
     print(f"Total Gain/Loss: {total_gain_loss:.2f}\nTotal Market Value: {total_market_value:.2f}\nTotal Cost Basis: {total_cost_basis:.2f}") # This prints the total gain/loss, total market value, and total cost basis of all the holdings in the portfolio.
 
-
-if __name__ == "__main__": # Only run the following code if this file is specified as the main program. This is done to prevent the code from being run when the file is imported as a module in another program.
+def main(): # This is the main function that will be executed when the program is run. It will load the holdings from the holdings.json file, display a menu of options to the user, and execute the corresponding function based on the user's input.
     commands = {
-    "BUY": buy,
-    "BUY STOCK": buy,
-    "BUY STOCKS": buy,
-    "SELL": sell,
-    "SELL STOCK": sell,
-    "SELL STOCKS": sell,
-    "UPDATE PRICE": update_current_price,
-    "UPDATE CURRENT PRICE": update_current_price,
-    "CHANGE PRICE": update_current_price,
-    "CHANGE CURRENT PRICE OF STOCK": update_current_price,
-    "CHANGE CURRENT PRICE OF STOCKS": update_current_price,
-    "DISPLAY TICKER": display_ticker,
-    "DISPLAY STOCK": display_ticker,
-    "SHOW TICKER": display_ticker,
-    "SHOW STOCK": display_ticker,
-    "SHOW STOCKS": display_ticker,
-    "DISPLAY TOTALS": display_portfolio_totals,
-    "DISPLAY TOTAL": display_portfolio_totals,
-    "SHOW TOTALS": display_portfolio_totals,
-    "SHOW TOTAL": display_portfolio_totals,
-    "DISPLAY PORTFOLIO TOTALS": display_portfolio_totals,
-    "DISPLAY PORTFOLIO TOTAL": display_portfolio_totals,
-    "DISPLAY PORTFOLIO STATISTICS": display_portfolio_totals,
-    "DISPLAY PORTFOLIO SUMMARY": display_portfolio_totals,
-    "SHOW PORTFOLIO TOTALS": display_portfolio_totals,
-    "SHOW PORTFOLIO TOTAL": display_portfolio_totals,
-    "SHOW PORTFOLIO STATISTICS": display_portfolio_totals,
-    "SHOW PORTFOLIO SUMMARY": display_portfolio_totals,
-}    
+        "BUY": buy,
+        "BUY STOCK": buy,
+        "BUY STOCKS": buy,
+        "SELL": sell,
+        "SELL STOCK": sell,
+        "SELL STOCKS": sell,
+        "UPDATE PRICE": update_current_price,
+        "UPDATE CURRENT PRICE": update_current_price,
+        "CHANGE PRICE": update_current_price,
+        "CHANGE CURRENT PRICE OF STOCK": update_current_price,
+        "CHANGE CURRENT PRICE OF STOCKS": update_current_price,
+        "DISPLAY TICKER": display_ticker,
+        "DISPLAY STOCK": display_ticker,
+        "SHOW TICKER": display_ticker,
+        "SHOW STOCK": display_ticker,
+        "SHOW STOCKS": display_ticker,
+        "DISPLAY TOTALS": display_portfolio_totals,
+        "DISPLAY TOTAL": display_portfolio_totals,
+        "SHOW TOTALS": display_portfolio_totals,
+        "SHOW TOTAL": display_portfolio_totals,
+        "DISPLAY PORTFOLIO TOTALS": display_portfolio_totals,
+        "DISPLAY PORTFOLIO TOTAL": display_portfolio_totals,
+        "DISPLAY PORTFOLIO STATISTICS": display_portfolio_totals,
+        "DISPLAY PORTFOLIO SUMMARY": display_portfolio_totals,
+        "SHOW PORTFOLIO TOTALS": display_portfolio_totals,
+        "SHOW PORTFOLIO TOTAL": display_portfolio_totals,
+        "SHOW PORTFOLIO STATISTICS": display_portfolio_totals,
+        "SHOW PORTFOLIO SUMMARY": display_portfolio_totals,
+    }  # This is a dictionary that maps the user input commands to the corresponding functions that will be executed. The keys are the user input commands and the values are the functions that will be executed when the user inputs the corresponding command.
 
     holdings = load_holdings(HOLDINGS_FILEPATH) # This calls the load_holdings function and passes in the file path of the holdings.json file. The function will load the holdings from the file and return a dictionary of holdings. The dictionary is then stored in a variable called holdings. If the file does not exist, then an empty dictionary is returned and stored in the holdings variable.
-
+    
     if not holdings: # This checks if the holdings dictionary is empty, which means the user does not own any stocks in their portfolio. If the holdings dictionary is empty, then the function will print a message to inform the user that they are starting with an empty portfolio and will prompt the user to add a stock to their portfolio.
-        print("Starting with an empty portfolio.") # This prints a message to inform the user that they are starting with an empty portfolio.
+            print("Starting with an empty portfolio.") # This prints a message to inform the user that they are starting with an empty portfolio.
 
     valid_commands = "sell, buy, update price, display ticker, display totals" # This is a string that contains the valid commands that the user can enter. This is used to inform the user of the valid commands they can enter.
-    
+
     while True: # This is an infinite loop that will keep asking the user for input until they provide a valid input or choose to quit.
         user_input = input("What would you like to do?" + f" (Valid commands: {valid_commands}). Reply with quit or cancel to exit: ") # This asks the user for input using the specified prompt and stores the input in a variable called user_input.
         user_input_upper = user_input.strip().upper() # This converts the user input to uppercase and removes any leading or trailing whitespace. This is done to make the user input case-insensitive and to remove any extra spaces that may have been entered by the user.
@@ -202,3 +201,11 @@ if __name__ == "__main__": # Only run the following code if this file is specifi
         else: # This is the else statement that will execute if the user input is not a valid command. If the user input is not a valid command, the program will print a message to inform the user that the input is invalid and will prompt the user to enter a valid command.
             print("Invalid command. Please try again.") # This prints a message to inform the user that the input is invalid and prompts the user to enter a valid command.
             continue # This continues the loop and prompts the user to enter a valid command.
+    
+if __name__ == "__main__": # Only run the following code if this file is specified as the main program. This is done to prevent the code from being run when the file is imported as a module in another program.
+    main() # This calls the main function to start the program. The main function will load the holdings from the holdings.json file, display a menu of options to the user, and execute the corresponding function based on the user's input.
+
+    
+    
+    
+    
