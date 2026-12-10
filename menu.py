@@ -3,6 +3,8 @@ from validators import convert_valid_input_to_float, validate_ticker_input, vali
 from holding import Holding # This imports the Holding class from the holding module.
 import math # This imports the math module/library so I can use isclose function to check whether a quantity subtraction between two floats is close to one
 
+HOLDINGS_FILEPATH = "data/holdings.json" # This is the file path to the holdings.json file. It is used to load and save the holdings data.
+
 def ask_for_user_input(user_prompt, validation_function, error_message): # This function is used to ask the user for input and validate it using a specified validation fucntion. if the input is not valid, it will print an error message and ask for input again. If the user inputs "quit", the function will return None to indicate that the user wants to quit.
     while True: # This is an infinite loop that will keep asking the user for input until they provide a valid input or choose to quit.
         user_input = input(user_prompt) #  This asks the user for input using the sepcified prompt and stores the input in a variable called user_input.
@@ -177,7 +179,7 @@ if __name__ == "__main__": # Only run the following code if this file is specifi
     "SHOW PORTFOLIO SUMMARY": display_portfolio_totals,
 }    
 
-    holdings = load_holdings("data/holdings.json") # This calls the load_holdings function and passes in the file path of the holdings.json file. The function will load the holdings from the file and return a dictionary of holdings. The dictionary is then stored in a variable called holdings. If the file does not exist, then an empty dictionary is returned and stored in the holdings variable.
+    holdings = load_holdings(HOLDINGS_FILEPATH) # This calls the load_holdings function and passes in the file path of the holdings.json file. The function will load the holdings from the file and return a dictionary of holdings. The dictionary is then stored in a variable called holdings. If the file does not exist, then an empty dictionary is returned and stored in the holdings variable.
 
     if not holdings: # This checks if the holdings dictionary is empty, which means the user does not own any stocks in their portfolio. If the holdings dictionary is empty, then the function will print a message to inform the user that they are starting with an empty portfolio and will prompt the user to add a stock to their portfolio.
         print("Starting with an empty portfolio.") # This prints a message to inform the user that they are starting with an empty portfolio.
@@ -195,7 +197,7 @@ if __name__ == "__main__": # Only run the following code if this file is specifi
             commands[user_input_upper](holdings) # This calls the function that corresponds to the user input command and passes in the holdings dictionary as an argument. The function will then execute and update the holdings dictionary as necessary.
 
             if commands[user_input_upper] in (buy, sell, update_current_price): # This checks if the user input is in the commands dictionary and if the corresponding function is one of the valid functions where the data in the holdings dictionary is updated. If the user input is a one of those 3 valid commands, the program will call the corresponding function and pass in the holdings dictionary as an argument. After the function is executed, the program will save the updated holdings dictionary to the holdings.json file.
-                save_holdings(holdings, "data/holdings.json") # This calls the save_holdings function and passes in the updated holdings dictionary and the file path of the holdings.json file. The function will save the updated holdings to the file.
+                save_holdings(holdings, HOLDINGS_FILEPATH) # This calls the save_holdings function and passes in the updated holdings dictionary and the file path of the holdings.json file. The function will save the updated holdings to the file.
 
         else: # This is the else statement that will execute if the user input is not a valid command. If the user input is not a valid command, the program will print a message to inform the user that the input is invalid and will prompt the user to enter a valid command.
             print("Invalid command. Please try again.") # This prints a message to inform the user that the input is invalid and prompts the user to enter a valid command.
