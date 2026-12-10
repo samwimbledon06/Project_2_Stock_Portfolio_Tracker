@@ -1,8 +1,6 @@
 import json
 
-from numpy import rint # Import the json module to handle JSON serialization and deserialization
 from holding import Holding # Import the Holding class from the holding module
-from menu import buy # Import the json module to handle JSON serialization and deserialization
 
 def save_holdings(holdings, filepath):
     """
