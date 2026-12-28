@@ -49,7 +49,24 @@ def test_lowercase_ticker_with_leading_trailing_spaces_is_stripped_and_capitaliz
 def test_None_ticker_is_rejected():
     assert validate_ticker_input(None) is None # Check if the input None is correctly rejected and returns None
 
+def test_valid_date_is_accepted():
+    assert validate_date_input("2026-10-08") == "2026-10-08" # Check if the input string "2026-10-08" is correctly accepted and returned as "2026-10-08"
 
+def test_impossible_date_is_rejected():
+    assert validate_date_input("2026-02-30") is None # Check if the input string "2026-02-30" is correctly rejected and returns None
 
+def test_invalid_date_is_rejected():
+    assert validate_date_input("2-26-02-30") is None # Check if the input string "2-26-02-30" is correctly rejected and returns None
 
+def test_date_is_normalised():
+    assert validate_date_input("2026-1-5") == "2026-01-05" # Check if the input string "2026-1-5" is correctly normalised and returned as "2026-01-05"
+
+def test_future_date_is_rejected():
+    assert validate_date_input("2099-01-01") is None # Check if the input string "2099-01-01" is correctly rejected and returns None
+
+def test_none_date_is_rejected():
+    assert validate_date_input(None) is None # Check if the input None is correctly rejected and returns None
+
+def test_blank_date_is_rejected():
+    assert validate_date_input("") is None # Check if an empty string input is correctly rejected and returns None
 
