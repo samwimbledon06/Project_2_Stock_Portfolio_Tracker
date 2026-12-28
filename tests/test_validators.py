@@ -20,3 +20,36 @@ def test_nan_is_rejected():
 
 def test_inf_is_rejected():
     assert convert_valid_input_to_float("inf") is None # Check if the input string "inf" is correctly rejected and returns None
+
+
+def test_ticker_is_capitalised():
+    assert validate_ticker_input("aapl") == "AAPL" # Check if the input string "aapl" is correctly capitalised to "AAPL"
+
+def test_full_stop_in_ticker_is_accepted():
+    assert validate_ticker_input("GOOGL.L") == "GOOGL.L" # Check if the input string "GOOGL.L" is correctly accepted and returned as "GOOGL.L"
+
+def test_numeric_ticker_is_rejected():
+    assert validate_ticker_input("123") is None # Check if the input string "123" is correctly rejected and returns None
+
+def test_blank_ticker_is_rejected():
+    assert validate_ticker_input("") is None # Check if an empty string input is correctly rejected and returns None    
+
+def test_too_long_ticker_is_rejected():
+    assert validate_ticker_input("TOOLONG1") is None # Check if the input string "TOOLONG1" is correctly rejected and returns None
+
+def test_too_long_character_only_ticker_is_rejected():
+    assert validate_ticker_input("ABCDEFGH") is None # Check if the input string "ABCDEFGH" is correctly rejected and returns None
+
+def test_only_special_characters_ticker_is_rejected():
+    assert validate_ticker_input(".-") is None # Check if the input string ".-" is correctly rejected and returns None
+
+def test_lowercase_ticker_with_leading_trailing_spaces_is_stripped_and_capitalized():
+    assert validate_ticker_input("  aapl  ") == "AAPL" # Check if the input string "  aapl  " with leading and trailing spaces is correctly accepted and returned as "AAPL"
+
+def test_None_ticker_is_rejected():
+    assert validate_ticker_input(None) is None # Check if the input None is correctly rejected and returns None
+
+
+
+
+
