@@ -70,3 +70,5 @@ def test_none_date_is_rejected():
 def test_blank_date_is_rejected():
     assert validate_date_input("") is None # Check if an empty string input is correctly rejected and returns None
 
+def test_date_too_far_back_is_rejected():
+    assert validate_date_input("1800-01-01") is None # Check if the input string "1800-01-01" is correctly rejected and returns None
