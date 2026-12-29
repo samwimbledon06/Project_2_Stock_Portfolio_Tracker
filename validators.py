@@ -81,6 +81,3 @@ if __name__ == "__main__":
     test_inputs_date = ["2026-10-08", "2026-13-45", "08/10/2026", "2026-02-30", "", None, "yesterday", "2026-1-5", "2026-12-31"]
     for input_value in test_inputs_date:
         print(validate_date_input(input_value)) # Print the result of validate_date_input for each test inputs.
-
-    
-

@@ -1,3 +1,6 @@
+import pytest
+
+from holding import Holding
 from validators import convert_valid_input_to_float, validate_ticker_input, validate_date_input # This imports the functions from the validators.py file that are being tested in this test file.
 
 def test_valid_price_converts_to_float():
@@ -55,7 +58,7 @@ def test_valid_date_is_accepted():
 def test_impossible_date_is_rejected():
     assert validate_date_input("2026-02-30") is None # Check if the input string "2026-02-30" is correctly rejected and returns None
 
-def test_invalid_date_is_rejected():
+def test_malformed_date_is_rejected():
     assert validate_date_input("2-26-02-30") is None # Check if the input string "2-26-02-30" is correctly rejected and returns None
 
 def test_date_is_normalised():
