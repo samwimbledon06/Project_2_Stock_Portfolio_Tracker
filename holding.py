@@ -16,6 +16,12 @@ class Holding:
     def cost_basis(self): # Calculate the cost basis of a given holding
         return self.purchase_price * self.quantity # purchase price per share multiplied by the number of shares held
 
+    def additional_purchase(self, new_price, new_quantity): # Calculate the new purchase price and quantity after an additional purchase
+        total_cost = (self.purchase_price * self.quantity) + (new_price * new_quantity) # Calculates the total cost of the existing shares and the new shares purchased 
+        total_quantity = self.quantity + new_quantity # Calculates the total quantity of the existing shares and new shares purchased
+        self.purchase_price = total_cost / total_quantity # Calculate the new purchase price per share based on the total cost and updated quantity
+        self.quantity += new_quantity # This updates the new quantity to 
+
 if __name__ == "__main__":
     holding = Holding("AAPL", "2024-01-01", 100.00, 10, 110.00) # Create a sample holding for testing
     print(f"Gain/Loss: {holding.gain_loss()}") # Print the gain or loss for the holding
